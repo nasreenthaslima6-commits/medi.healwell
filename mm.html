@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Doctor Chat</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #4CAF50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        header a {
+            color: white;
+            text-decoration: underline;
+            font-size: 14px;
+        }
+
+        .chat-container {
+            max-width: 500px;
+            margin: 30px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+        }
+
+        .chat-messages {
+            border: 1px solid #ccc;
+            height: 300px;
+            padding: 10px;
+            overflow-y: auto;
+            border-radius: 6px;
+            background: #fafafa;
+        }
+
+        .chat-input {
+            display: flex;
+            margin-top: 10px;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 10px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+
+        .chat-input button {
+            padding: 10px 15px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+            margin-left: 5px;
+        }
+
+        .chat-input button:hover {
+            background-color: #45a049;
+        }
+
+        .message {
+            margin-bottom: 10px;
+        }
+
+        .user {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .doctor {
+            font-weight: bold;
+            color: #4CAF50;
+        }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Live Doctor Chat</h1>
+    <p><a href="ff.html">Go to Feedback&Reviews Page</a></p>
+</header>
+
+<div class="chat-container">
+    <div class="chat-messages" id="chatMessages"></div>
+    <div class="chat-input">
+        <input type="text" id="chatInput" placeholder="Type your message here...">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+</div>
+
+<script>
+    const chatMessages = document.getElementById('chatMessages');
+    const chatInput = document.getElementById('chatInput');
+
+    // Simple keyword-based doctor responses
+    const doctorResponses = [
+        { keywords: ['fever', 'temperature'], reply: 'Please take your temperature and stay hydrated. If fever persists, consult a doctor in person.' },
+        { keywords: ['headache'], reply: 'For headache, rest well and drink plenty of water. If pain is severe, see a doctor.' },
+        { keywords: ['cough', 'cold'], reply: 'Try warm fluids and rest. If cough lasts more than a week, consult a physician.' },
+        { keywords: ['stomach', 'pain'], reply: 'Avoid spicy foods and eat light meals. If pain is severe or persistent, get medical attention.' },
+        { keywords: ['default'], reply: 'Thank you for your message. Can you give more details about your symptoms?' }
+    ];
+
+    function sendMessage() {
+        const message = chatInput.value.trim();
+        if(message === '') return;
+
+        // Show user message
+        const userMsg = document.createElement('div');
+        userMsg.className = 'message user';
+        userMsg.textContent = 'You: ' + message;
+        chatMessages.appendChild(userMsg);
+
+        // Generate doctor response
+        let response = '';
+        for(let i=0; i<doctorResponses.length; i++){
+            let found = doctorResponses[i].keywords.some(word => message.toLowerCase().includes(word));
+            if(found){
+                response = doctorResponses[i].reply;
+                break;
+            }
+        }
+        if(response === '') response = doctorResponses.find(r => r.keywords.includes('default')).reply;
+
+        // Simulate typing delay
+        setTimeout(() => {
+            const doctorMsg = document.createElement('div');
+            doctorMsg.className = 'message doctor';
+            doctorMsg.textContent = 'Doctor: ' + response;
+            chatMessages.appendChild(doctorMsg);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }, 800);
+
+        chatInput.value = '';
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    // Allow Enter key to send message
+    chatInput.addEventListener('keypress', function(e){
+        if(e.key === 'Enter'){
+            sendMessage();
+        }
+    });
+</script>
+
+</body>
+</html>

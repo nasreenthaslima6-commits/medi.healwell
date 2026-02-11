@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealWell Feedback & Reviews</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f7f9fc;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #2e86de;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        main {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        input, textarea, select, button {
+            margin-bottom: 15px;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+
+        button {
+            background-color: #2e86de;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #1b4f72;
+        }
+
+        .reviews {
+            margin-top: 30px;
+        }
+
+        .review-item {
+            border-bottom: 1px solid #eee;
+            padding: 10px 0;
+        }
+
+        .review-item:last-child {
+            border-bottom: none;
+        }
+
+        .review-name {
+            font-weight: bold;
+            color: #2e86de;
+        }
+
+        .review-rating {
+            color: #f1c40f;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>HealWell Feedback & Reviews</h1>
+</header>
+
+<main>
+    <h2>Submit Your Feedback</h2>
+    <form id="feedbackForm">
+        <input type="text" id="name" placeholder="Your Name" required>
+        <input type="email" id="email" placeholder="Your Email" required>
+        <select id="rating" required>
+            <option value="">Select Rating</option>
+            <option value="5">⭐⭐⭐⭐⭐ 5</option>
+            <option value="4">⭐⭐⭐⭐ 4</option>
+            <option value="3">⭐⭐⭐ 3</option>
+            <option value="2">⭐⭐ 2</option>
+            <option value="1">⭐ 1</option>
+        </select>
+        <textarea id="feedback" rows="4" placeholder="Write your feedback here..." required></textarea>
+        <button type="submit">Submit Feedback</button>
+    </form>
+
+    <div class="reviews">
+        <h2>Reviews</h2>
+        <div id="reviewList">
+            <!-- User reviews will appear here -->
+        </div>
+    </div>
+</main>
+
+<script>
+    const form = document.getElementById('feedbackForm');
+    const reviewList = document.getElementById('reviewList');
+
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        // Get values
+        const name = document.getElementById('name').value;
+        const email = document.getElementById('email').value;
+        const rating = document.getElementById('rating').value;
+        const feedback = document.getElementById('feedback').value;
+
+        // Create review item
+        const reviewItem = document.createElement('div');
+        reviewItem.className = 'review-item';
+        reviewItem.innerHTML = `
+            <p class="review-name">${name} (${email})</p>
+            <p class="review-rating">${'⭐'.repeat(rating)}</p>
+            <p>${feedback}</p>
+        `;
+
+        // Add review to list
+        reviewList.prepend(reviewItem);
+
+        // Clear form
+        form.reset();
+    });
+</script>
+
+</body>
+</html>
